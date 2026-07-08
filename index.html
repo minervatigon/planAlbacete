@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Minerva · Media de Albacete</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7F3; --surface:#FFFFFF; --line:#E5E8E0; --line-soft:#EEF1EA;
+  --ink:#191F1A; --ink-2:#5C635C; --ink-3:#8B928A;
+  --green:#1F9D6B; --green-d:#147A52; --green-bg:#E7F4EE;
+  --z1:#98A0A4; --z2:#1F9D6B; --z3:#E4A73A; --z4:#E4743A; --z5:#D53F2E;
+  --strength:#5B6EE1; --long:#2E86AB; --rest:#A2A9A2;
+  --shadow:0 1px 2px rgba(20,40,25,.04),0 6px 20px rgba(20,40,25,.05);
+  --radius:16px;
+  --disp:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+
+/* header */
+.rp-top{position:sticky;top:0;z-index:50;background:rgba(245,247,243,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.rp-top-inner{max-width:1080px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rp-brand{display:flex;align-items:center;gap:11px}
+.rp-dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-bg)}
+.rp-brand h1{font-family:var(--disp);font-size:16px;font-weight:600;letter-spacing:-.01em}
+.rp-brand span{display:block;font-size:11.5px;color:var(--ink-3);font-weight:500;font-family:var(--mono);letter-spacing:.02em}
+.rp-count{font-family:var(--mono);font-size:12px;color:var(--ink-2);text-align:right}
+.rp-count b{display:block;font-family:var(--disp);font-size:22px;color:var(--green-d);font-weight:700;line-height:1}
+
+/* hero */
+.rp-hero{max-width:1080px;margin:0 auto;padding:40px 22px 26px}
+.rp-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.rp-hero h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1.02;letter-spacing:-.025em;max-width:16ch}
+.rp-hero h2 em{font-style:normal;color:var(--green)}
+.rp-hero p{margin-top:16px;max-width:56ch;color:var(--ink-2);font-size:15.5px}
+
+/* zone bar */
+.rp-zonebar{max-width:1080px;margin:22px auto 0;padding:0 22px}
+.rp-zb{display:flex;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.rp-zb div{flex:1;padding:11px 12px 12px;color:#fff}
+.rp-zb .zn{font-family:var(--mono);font-size:11px;font-weight:700;opacity:.9;letter-spacing:.03em}
+.rp-zb .zr{font-family:var(--disp);font-size:15px;font-weight:600;margin-top:2px}
+.rp-zb .zl{font-size:10.5px;opacity:.92;margin-top:1px}
+.rp-zb .z1{background:var(--z1)} .rp-zb .z2{background:var(--z2);flex:1.15} .rp-zb .z3{background:var(--z3)} .rp-zb .z4{background:var(--z4)} .rp-zb .z5{background:var(--z5);flex:1.15}
+.rp-zbnote{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:9px;text-align:center}
+
+/* tabs */
+.rp-tabs{max-width:1080px;margin:34px auto 0;padding:0 22px;display:flex;gap:8px}
+.rp-tab{font-family:var(--disp);font-weight:600;font-size:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
+.rp-tab:hover{border-color:#cfd4cb}
+.rp-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.rp-main{max-width:1080px;margin:0 auto;padding:22px}
+.hidden{display:none!important}
+
+/* week chips */
+.rp-weeks{display:flex;gap:7px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:thin}
+.rp-weeks::-webkit-scrollbar{height:5px}.rp-weeks::-webkit-scrollbar-thumb{background:#d5dad1;border-radius:9px}
+.rp-wchip{flex:0 0 auto;min-width:64px;text-align:center;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:.15s}
+.rp-wchip:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.rp-wchip .wn{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.05em}
+.rp-wchip .wk{font-family:var(--disp);font-weight:700;font-size:17px;line-height:1.1}
+.rp-wchip .wp{width:16px;height:3px;border-radius:2px;margin:5px auto 0}
+.rp-wchip.on{border-color:var(--ink);background:var(--ink)}
+.rp-wchip.on .wn,.rp-wchip.on .wk{color:#fff}
+.rp-wchip.now{outline:2px solid var(--green);outline-offset:1px}
+
+/* week head */
+.rp-whead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.rp-whead .l .ph{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:6px;color:#fff}
+.rp-whead .l h3{font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:-.02em;margin-top:8px}
+.rp-whead .l p{color:var(--ink-2);font-size:14px;max-width:52ch;margin-top:2px}
+.rp-whead .r{text-align:right;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.rp-whead .r b{display:block;font-family:var(--disp);font-size:20px;color:var(--ink);font-weight:600}
+
+/* type legend */
+.rp-leg{display:flex;gap:15px;flex-wrap:wrap;margin:16px 0 18px;font-size:12px;color:var(--ink-2)}
+.rp-leg span{display:inline-flex;align-items:center;gap:6px}
+.rp-leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+/* day cards */
+.rp-days{display:flex;flex-direction:column;gap:10px}
+.rp-day{display:grid;grid-template-columns:66px 1fr auto;gap:16px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--rest);border-radius:var(--radius);padding:15px 18px;box-shadow:var(--shadow);align-items:center;transition:.15s}
+.rp-day:hover{border-color:#d3d8cf}
+.rp-day.t-fuerza{border-left-color:var(--strength)} .rp-day.t-easy{border-left-color:var(--green)} .rp-day.t-calidad{border-left-color:var(--z4)} .rp-day.t-larga{border-left-color:var(--long)} .rp-day.t-descanso{border-left-color:var(--rest)}
+.rp-dwhen{font-family:var(--mono)}
+.rp-dwhen .dd{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.02em}
+.rp-dwhen .dt{font-size:11px;color:var(--ink-3);margin-top:1px}
+.rp-dmid .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-bottom:5px}
+.tag.t-fuerza{background:#ECEDFB;color:#3B47B0} .tag.t-easy{background:var(--green-bg);color:var(--green-d)} .tag.t-calidad{background:#FCEBE1;color:#B24B22} .tag.t-larga{background:#E2F0F6;color:#1E6A8C} .tag.t-descanso{background:#EDEFEC;color:#6C736C}
+.rp-dmid h4{font-family:var(--disp);font-weight:600;font-size:16.5px;letter-spacing:-.01em}
+.rp-dmid .obj{color:var(--ink-2);font-size:13.5px;margin-top:3px}
+.rp-more{margin-top:8px}
+.rp-more button{font-family:var(--mono);font-size:11px;color:var(--green-d);background:none;border:none;cursor:pointer;padding:0;font-weight:500;border-bottom:1px dashed var(--green)}
+.rp-detail{margin-top:9px;padding:11px 13px;background:var(--green-bg);border-radius:10px;font-size:13px;color:#2C4A3B;line-height:1.5}
+.rp-ddata{display:flex;gap:20px;text-align:right;flex-shrink:0}
+.rp-ddata .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.rp-ddata .v{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--ink);margin-top:2px;white-space:nowrap}
+.rp-ddata .v.hr{color:var(--green-d)}
+
+/* race card special */
+.rp-day.race{background:linear-gradient(100deg,#12352A,#1F5C43);border-color:#12352A;border-left-color:var(--z5)}
+.rp-day.race .dd,.rp-day.race h4{color:#fff}
+.rp-day.race .dt,.rp-day.race .obj{color:#B9E6D3}
+.rp-day.race .tag{background:rgba(255,255,255,.16);color:#fff}
+.rp-day.race .rp-ddata .k{color:#8FCBB2}.rp-day.race .rp-ddata .v{color:#fff}
+.rp-day.race .rp-more button{color:#8FE6C2;border-color:#8FE6C2}
+.rp-day.race .rp-detail{background:rgba(255,255,255,.1);color:#DCF3E9}
+
+/* guide */
+.rp-g{display:flex;flex-direction:column;gap:26px}
+.rp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.rp-card h3{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em;margin-bottom:5px}
+.rp-card .sub{color:var(--ink-2);font-size:14px;margin-bottom:16px}
+.rp-ztable{width:100%;border-collapse:collapse;font-size:14px}
+.rp-ztable td{padding:9px 8px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.rp-ztable tr:last-child td{border-bottom:none}
+.zchip{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:600}
+.zchip i{width:12px;height:12px;border-radius:4px}
+.rp-ztable .rng{font-family:var(--mono);font-weight:500}
+.rp-ztable .use{color:var(--ink-2)}
+.rp-rules{list-style:none;counter-reset:r;display:flex;flex-direction:column;gap:14px}
+.rp-rules li{counter-increment:r;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+.rp-rules li::before{content:counter(r);font-family:var(--disp);font-weight:700;font-size:15px;color:#fff;background:var(--green);width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.rp-rules b{font-family:var(--disp);font-weight:600}
+.rp-rules p{color:var(--ink-2);font-size:13.5px;margin-top:2px}
+.rp-sem{display:grid;gap:10px}
+.rp-sem div{display:grid;grid-template-columns:20px 1fr;gap:11px;align-items:start;font-size:13.5px}
+.rp-sem i{width:14px;height:14px;border-radius:50%;margin-top:3px}
+.rp-sem b{font-family:var(--disp);font-weight:600}
+.rp-block{display:flex;flex-direction:column;gap:11px;font-size:14px;color:var(--ink-2)}
+.rp-block strong{color:var(--ink);font-family:var(--disp);font-weight:600}
+.rp-steps{counter-reset:s;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.rp-steps li{counter-increment:s;padding-left:30px;position:relative;color:var(--ink-2)}
+.rp-steps li::before{content:counter(s);position:absolute;left:0;top:0;font-family:var(--mono);font-weight:700;font-size:12px;color:var(--green-d);background:var(--green-bg);width:22px;height:22px;border-radius:6px;display:grid;place-items:center}
+.rp-race{display:flex;flex-direction:column;gap:9px}
+.rp-race div{display:grid;grid-template-columns:88px 1fr;gap:14px;font-size:14px;align-items:baseline}
+.rp-race .km{font-family:var(--mono);font-weight:700;color:var(--green-d);font-size:13px}
+.rp-race .txt{color:var(--ink-2)} .rp-race .txt b{color:var(--ink)}
+
+.rp-foot{max-width:1080px;margin:10px auto 0;padding:0 22px;font-family:var(--mono);font-size:11px;color:var(--ink-3);text-align:center;line-height:1.7}
+
+@media(max-width:640px){
+  .rp-day{grid-template-columns:52px 1fr;gap:12px}
+  .rp-ddata{grid-column:1/-1;justify-content:flex-start;text-align:left;gap:22px;margin-top:4px;padding-top:11px;border-top:1px solid var(--line-soft)}
+  .rp-ddata .v,.rp-ddata .v.hr{text-align:left}
+  .rp-zb{flex-wrap:wrap}.rp-zb div{flex:1 0 33%}
+  .rp-race div{grid-template-columns:72px 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="rp-top">
+  <div class="rp-top-inner">
+    <div class="rp-brand">
+      <span class="rp-dot"></span>
+      <div><h1>Media de Albacete</h1><span>Plan de Minerva · 12 semanas</span></div>
+    </div>
+    <div class="rp-count"><b id="cd">—</b> días para la carrera<br><span id="cddate">4 oct 2026</span></div>
+  </div>
+</header>
+
+<section class="rp-hero">
+  <div class="rp-eyebrow">El plan, en una idea</div>
+  <h2>Corre despacio de verdad para <em>correr rápido</em> sin sufrir.</h2>
+  <p>Tu motor ya es bueno (VO₂máx 53.5). El arreglo es dónde vives: casi todo en <em>verde</em> (tu Z2, ≤158), los días duros de verdad duros, y llegar fresca. Justo lo que te funcionó en Madrid.</p>
+</section>
+
+<section class="rp-zonebar">
+  <div class="rp-zb">
+    <div class="z1"><div class="zn">Z1</div><div class="zr">&lt;145</div><div class="zl">recuperación</div></div>
+    <div class="z2"><div class="zn">Z2</div><div class="zr">145–158</div><div class="zl">base · el 80%</div></div>
+    <div class="z3"><div class="zn">Z3</div><div class="zr">159–172</div><div class="zl">gris · evitar</div></div>
+    <div class="z4"><div class="zn">Z4</div><div class="zr">173–186</div><div class="zl">umbral</div></div>
+    <div class="z5"><div class="zn">Z5</div><div class="zr">187–210</div><div class="zl">máx</div></div>
+  </div>
+  <div class="rp-zbnote">Máxima 210 ppm · techo de Z2 corregido en 158 · manda el pulso (con calor el ritmo será más lento, es normal)</div>
+</section>
+
+<nav class="rp-tabs">
+  <button class="rp-tab on" data-tab="plan">Plan semanal</button>
+  <button class="rp-tab" data-tab="guia">Guía y zonas</button>
+</nav>
+
+<main class="rp-main">
+  <!-- PLAN TAB -->
+  <div id="tab-plan">
+    <div class="rp-weeks" id="weekchips"></div>
+    <div class="rp-leg">
+      <span><i style="background:var(--strength)"></i>Fuerza</span>
+      <span><i style="background:var(--green)"></i>Rodaje Z2</span>
+      <span><i style="background:var(--z4)"></i>Calidad</span>
+      <span><i style="background:var(--long)"></i>Tirada larga</span>
+      <span><i style="background:var(--rest)"></i>Descanso</span>
+    </div>
+    <div id="weekview"></div>
+  </div>
+
+  <!-- GUIDE TAB -->
+  <div id="tab-guia" class="hidden">
+    <div class="rp-g">
+      <div class="rp-card">
+        <h3>Tus zonas de pulso</h3>
+        <p class="sub">Máxima real 210 · umbral aeróbico (techo Z2) 158. Configúralas en Garmin antes de empezar.</p>
+        <table class="rp-ztable">
+          <tr><td><span class="zchip"><i style="background:var(--z1)"></i>Z1</span></td><td class="rng">&lt; 145</td><td class="use">Recuperación, trote regenerativo</td></tr>
+          <tr><td><span class="zchip"><i style="background:var(--z2)"></i>Z2</span></td><td class="rng">145 – 158</td><td class="use"><b>Base aeróbica · el ~80% del plan</b></td></tr>
+          <tr><td><span class="zchip"><i style="background:var(--z3)"></i>Z3</span></td><td class="rng">159 – 172</td><td class="use">Zona gris · a minimizar (aquí te perdías)</td></tr>
+          <tr><td><span class="zchip"><i style="background:var(--z4)"></i>Z4</span></td><td class="rng">173 – 186</td><td class="use">Umbral · ritmo de tus medias</td></tr>
+          <tr><td><span class="zchip"><i style="background:var(--z5)"></i>Z5</span></td><td class="rng">187 – 210</td><td class="use">VO₂ / máx · series cortas</td></tr>
+        </table>
+        <div class="rp-block" style="margin-top:18px">
+          <strong>Cómo configurarlo en Garmin Connect (hazlo ya)</strong>
+          <ol class="rp-steps">
+            <li>Configuración de usuario → FC máxima = <b>210</b>.</li>
+            <li>Zonas de FC → método <b>personalizado</b> → mete los límites de la tabla (o al menos deja el techo de Z2 en <b>158</b>; ahora está en 166 y por eso el reloj te mandaba a la zona gris).</li>
+            <li>Empareja <b>siempre la banda COROS del brazo</b> como sensor de pulso.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="rp-card">
+        <h3>Las 5 reglas de oro</h3>
+        <p class="sub">Con base científica (Seiler; Stöggl &amp; Sperlich 2014; Esteve-Lanao 2007; meta-análisis de fuerza y economía).</p>
+        <ol class="rp-rules">
+          <li><div><b>80% suave / 20% duro.</b><p>La distribución polarizada es la que más mejora el rendimiento. Tu Madrid fue 68/10/21; tus dos medias malas, 50/42 y 40/30.</p></div></li>
+          <li><div><b>En los fáciles, nunca por encima de 158.</b><p>Pasarte del umbral aeróbico, aunque sea por 2 ppm, fatiga sin dar adaptación. Si sube, frena o camina. Lo hacen hasta profesionales.</p></div></li>
+          <li><div><b>Series con recuperación completa.</b><p>En Madrid bajabas a 116–130 entre repes; en las malas te quedabas en 165–170. Recupera de verdad: la calidad de la repetición manda.</p></div></li>
+          <li><div><b>La fuerza te hace correr mejor.</b><p>Mejora la economía ~3–5% y te sostiene la técnica en los últimos km, justo donde te hundías.</p></div></li>
+          <li><div><b>Llegar fresca &gt; entrenar más.</b><p>Nada de bloques durísimos pegados a la meta (el error de Almería).</p></div></li>
+        </ol>
+      </div>
+
+      <div class="rp-card">
+        <h3>Calor, hidratación y combustible</h3>
+        <div class="rp-block">
+          <p><strong>Calor (Santa Pola / Albacete):</strong> corre a primera hora. El calor no es tu enemigo: en pocos días expande tu volumen plasmático y mejora tu tolerancia (y algo tu rendimiento en fresco). Es aclimatación gratis, pero <b>ve por pulso</b>: el ritmo será más lento y hay que aceptarlo. Vigila la <b>deriva cardíaca</b> en la 2ª mitad de las largas: si cruzas 158, afloja o camina.</p>
+          <p><strong>Hidratación:</strong> sigue bebiendo a lo largo del día; en las largas, más regular (no solo al ver una fuente) y con tus pastillas de sales.</p>
+          <p><strong>Combustible (principios, no dieta — lo fino con una nutricionista deportiva):</strong> no corras la calidad ni las largas en ayunas; come hidratos antes. Ensaya los geles en las largas de la fase específica. Come acorde a lo que entrenas: comer suficiente es parte del rendimiento y del regreso de tu regla, y baja tu pulso.</p>
+        </div>
+      </div>
+
+      <div class="rp-card">
+        <h3>Ciclo y energía · autorregulación</h3>
+        <p class="sub">La evidencia no respalda periodizar rígido por fase del ciclo (efectos triviales, mucha variación). Mejor autorregular cada día:</p>
+        <div class="rp-sem">
+          <div><i style="background:var(--z2)"></i><span><b>Verde:</b> dormiste bien, energía normal, pulso en reposo normal → haz la sesión tal cual.</span></div>
+          <div><i style="background:var(--z3)"></i><span><b>Ámbar:</b> poco sueño, cansada, molestias, pulso en reposo algo alto → baja un escalón (la calidad pásala a Z2, o acorta).</span></div>
+          <div><i style="background:var(--z5)"></i><span><b>Rojo:</b> agotada, pulso en reposo claramente alto → descansa o trote regenerativo. Sumar fatiga aquí resta.</span></div>
+        </div>
+        <p class="sub" style="margin:16px 0 0">El regreso de tu regla es prioridad de salud y va con comer suficiente, dormir y no acumular fatiga. Síguelo con tu ginecóloga.</p>
+      </div>
+
+      <div class="rp-card">
+        <h3>Cómo saber si funciona · tus KPIs</h3>
+        <div class="rp-block">
+          <p><strong>⭐ El indicador rey:</strong> a igual pulso fácil (p. ej. 150 ppm), ¿tu ritmo mejora con las semanas? Mini-chequeo cada 3–4 semanas: mismo recorrido llano, pulso fijo ~150, apunta el ritmo.</p>
+          <p><strong>Pulso en reposo:</strong> si sube varios días seguidos → fatiga → descansa.</p>
+          <p><strong>Deriva en las largas:</strong> cada vez deberías frenar/caminar menos para mantenerte bajo 158.</p>
+          <p>Paciencia: la mejora tarda semanas (2–3 meses). Tus tendones se adaptan más lento que tu corazón; por eso progresamos conservador.</p>
+        </div>
+      </div>
+
+      <div class="rp-card">
+        <h3>Estrategia · día de Albacete</h3>
+        <p class="sub">Calcada de Madrid, donde no sufriste. Salir con cabeza y negativo split.</p>
+        <div class="rp-race">
+          <div><span class="km">Km 1–5</span><span class="txt"><b>Sal frenada:</b> ~5:25–5:30/km, pulso &lt; 175. Aunque te sientas volar, aguanta.</span></div>
+          <div><span class="km">Km 6–15</span><span class="txt"><b>Ritmo meta</b> ~5:15–5:20, pulso 175–182. Cómodamente incómoda, con control.</span></div>
+          <div><span class="km">Km 16–19</span><span class="txt">Si las piernas responden, aprieta un pelín (Z4 alto).</span></div>
+          <div><span class="km">Km 20–21</span><span class="txt"><b>Vacíate.</b> El único momento de tocar Z5.</span></div>
+        </div>
+        <p class="sub" style="margin:16px 0 0">Éxito = cruzar meta pensando "podía ir más rápido", no "tuve que parar". El PB cae de rebote.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="rp-foot">Guía de entrenamiento, no consejo médico ni nutricional. Ciclo y suplementación → tu ginecóloga. Nutrición individualizada → nutricionista deportiva.<br>Hecho para Minerva · objetivo 4 oct 2026 · después vienen Sevilla y Barcelona.</div>
+
+<script>
+/* ---------- data ---------- */
+const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DAYNAMES=['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
+const START=new Date(2026,6,13); // Mon 13 Jul
+const RACE=new Date(2026,9,4);
+const fmt=d=>d.getDate()+' '+M[d.getMonth()];
+function weekDates(n){const b=new Date(START);b.setDate(b.getDate()+(n-1)*7);return[...Array(7)].map((_,i)=>{const d=new Date(b);d.setDate(d.getDate()+i);return d;});}
+
+const strengthA={type:'fuerza',tag:'Fuerza A',title:'Tren superior + core + potencia',time:'45–55′',hr:'—',pace:'—',obj:'Fuerza sin castigar piernas (vienen de la larga del domingo).',detail:'2 empujes/tracciones de tren superior · core anti-rotación (plancha, pallof) · pliometría ligera (skips, saltos suaves). Cargas exigentes con técnica, sin llegar al fallo.'};
+const strengthB={type:'fuerza',tag:'Fuerza B',title:'Tren inferior pesado',time:'50–60′',hr:'—',pace:'—',obj:'Fuerza máxima y economía, con piernas frescas.',detail:'Sentadilla · peso muerto o hip thrust · zancadas · gemelo/sóleo · core. Cargas altas, repeticiones bajas-medias, buena técnica.'};
+const rest={type:'descanso',tag:'Descanso',title:'Descanso',time:'—',hr:'—',pace:'—',obj:'Recuperar para rendir. Duerme y come bien.',detail:''};
+const restOpt=t=>({type:'descanso',tag:'Descanso',title:'Descanso · opcional Z2 '+t,time:'0 / '+t,hr:'≤158',pace:'muy suave',obj:'Por defecto descansa. Si estás fresca, trote muy suave opcional para sumar volumen.',detail:''});
+const eR=t=>({type:'easy',tag:'Rodaje Z2',title:'Recuperación suave',time:t,hr:'≤152',pace:'~6:30–7:00',obj:'Recuperar de la larga y la fuerza. Suelto y hablando.',detail:''});
+const eS=t=>({type:'easy',tag:'Z2 + rectas',title:'Rodaje + 5 rectas',time:t,hr:'≤158',pace:'~6:30–7:00',obj:'Volumen aeróbico + chispa neuromuscular.',detail:'Al final: 5×20″ acelerando relajada (no sprint), recuperación andando.'});
+const L=(dist,t,obj,detail,hr='≤158',pace='≤158')=>({type:'larga',tag:'Tirada larga',title:dist,time:t,hr,pace,obj,detail:detail||''});
+const Q=(title,t,hr,pace,obj,detail)=>({type:'calidad',tag:'Calidad',title,time:t,hr,pace,obj,detail});
+
+const weeks=[
+ {n:1,phase:'Base',focus:'Reenganche. Todo suave, reeducar el "fácil de verdad".',km:'~26 km',
+  days:[strengthA,eR('35′'),eS('40′'),eS('35′'),strengthB,rest,L('8 km','≈55′','Primera larga suave. Si el pulso cruza 158, camina y sigue.')]},
+ {n:2,phase:'Base',focus:'Sumar volumen fácil. Cuestas suaves para fuerza-resistencia.',km:'~30 km',
+  days:[strengthA,eR('40′'),Q('6×20″ cuesta suave','45′','Z2 (las cuestas suben el pulso puntual, normal)','esfuerzo controlado','Base + fuerza en cuesta, sin fatigar.','15′ Z2 + 6×20″ subiendo una cuesta suave, bajando andando + resto Z2.'),eS('40′'),strengthB,rest,L('9 km','≈60′','Larga suave en Z2.')]},
+ {n:3,phase:'Base',focus:'Base + variedad. Primer fartlek por sensación.',km:'~34 km',
+  days:[strengthA,eR('40′'),Q('Fartlek suave 6×1′','50′','Z2–Z3 baja, por sensación','alegre, no fuerte','Chispa y variedad, sin forzar.','15′ Z2 + 6×1′ alegre con 1′ suave entre medias + resto Z2.'),eS('45′'),strengthB,restOpt('30′'),L('10 km','≈68′','Larga suave en Z2.')]},
+ {n:4,phase:'Base',focus:'Descarga. Asimila lo construido.',km:'~27 km',
+  days:[{...strengthA,title:'Tren superior + core (ligero)',obj:'Semana de descarga: fuerza ligera.'},eR('35′'),eS('40′'),eS('35′'),{...strengthB,title:'Tren inferior (ligero)',obj:'Descarga: cargas moderadas.'},rest,L('8 km','≈55′','Descarga: baja el volumen y asimila.')]},
+
+ {n:5,phase:'Desarrollo',focus:'Entra la calidad: primeras series con recuperación completa.',km:'~36 km',
+  days:[strengthA,eR('40′'),Q('5×3′ sub-umbral','≈50′','168–178 (Z3-alta/Z4-baja)','~5:25–5:35','Primera calidad. Recuperación COMPLETA entre repes.','Calent. 15′ Z2 + 5×3′ a 168–178 con 2′ trote muy suave (recupera de verdad) + 10′ enfriar.'),eS('45′'),strengthB,restOpt('30–40′'),L('11 km','≈72′','Larga en Z2.')]},
+ {n:6,phase:'Desarrollo',focus:'Fuerza aeróbica: 800s con recuperaciones profundas.',km:'~40 km',
+  days:[strengthA,eR('45′'),Q('6×800 m','≈55′','173–186 (Z4)','4:40–4:50','Fuerza aeróbica. Recuperaciones profundas, ¡como en Madrid!','Calent. 15′ + 6×800 m a 4:40–4:50 con 2–3′ trote hasta bajar bien el pulso + 10′ enfriar.'),eS('55′'),strengthB,restOpt('30′'),L('12 km','≈78′','Larga en Z2.')]},
+ {n:7,phase:'Desarrollo',focus:'Umbral y tirada más larga. Pico de la fase.',km:'~44 km',
+  days:[strengthA,eR('45′'),Q('3×8′ umbral','≈55′','173–183 (Z4)','~5:10–5:20','Umbral: "cómodamente incómoda".','Calent. 15′ + 3×8′ a umbral con 3′ trote + 10′ enfriar.'),eS('55′'),strengthB,restOpt('35–40′'),L('14 km','≈92′','Larga en Z2. Come e hidrata bien antes.')]},
+ {n:8,phase:'Desarrollo',focus:'Descarga antes de la fase específica.',km:'~34 km',
+  days:[{...strengthA,obj:'Descarga: fuerza ligera.'},eR('40′'),Q('Fartlek suave 6×1′','45′','por sensación','sin forzar','Descarga: soltar sin fatigar.','15′ Z2 + 6×1′ alegre con 1′ suave + resto Z2.'),eS('45′'),{...strengthB,obj:'Descarga: cargas moderadas.'},rest,L('10 km','≈68′','Descarga.')]},
+
+ {n:9,phase:'Específica',focus:'Ritmo de media: primeros tramos a ritmo meta en la larga.',km:'~46 km',
+  days:[strengthA,eR('45′'),Q('2×10′ umbral','≈55′','175–182 (Z4)','~5:12–5:18','Umbral sostenido.','Calent. 15′ + 2×10′ a umbral con 3′ trote + 10′ enfriar.'),eS('55′'),strengthB,restOpt('35′'),L('15 km · 3×2 km a ritmo meta','≈100′','Ensayar sostener el ritmo de Albacete con piernas cansadas.','15 km en Z2 e intercala 3×2 km a ritmo meta (~5:15) en la 2ª mitad, con 1 km suave entre bloques.','Z2 + tramos 178–183','base ≤158 · tramos ~5:15')]},
+ {n:10,phase:'Específica',focus:'Semana pico. La larga clave con 6 km continuos a ritmo meta.',km:'~48 km',
+  days:[strengthA,eR('50′'),Q('8×400 m','≈50′','187+ (Z5)','4:25–4:35','Un toque de VO₂. Recuperación completa entre repes.','Calent. 15′ + 8×400 m a 4:25–4:35 con recuperación completa (trote/andar) + 10′ enfriar.'),eS('60′'),strengthB,restOpt('40′'),L('16 km · 6 km a ritmo meta','≈105′','La larga clave. Ensaya geles y ritmo continuo.','Primeros ~8 km en Z2, luego 6 km continuos a ritmo meta, y suelta los últimos. Practica tu avituallamiento de carrera.','Z2 + tramo 178–183','base ≤158 · 6 km ~5:15')]},
+ {n:11,phase:'Específica',focus:'Recordatorio de ritmo y arranque de la puesta a punto.',km:'~40 km',
+  days:[strengthA,eR('45′'),Q('3×1 km umbral','≈50′','173–183 (Z4)','~5:10–5:18','Recordatorio de ritmo, sin vaciarte.','Calent. 15′ + 3×1 km a umbral con 2′ trote + 10′ enfriar.'),eS('45′'),strengthB,rest,L('12 km','≈80′','Empieza la puesta a punto. Suave en Z2.')]},
+
+ {n:12,phase:'Taper',focus:'Taper. Llegar fresca y afilada a Albacete.',km:'carrera',
+  days:[
+   {type:'fuerza',tag:'Fuerza A',title:'Muy ligera (o movilidad)',time:'30′',hr:'—',pace:'—',obj:'Mantener sin fatigar. Nada de cargas altas esta semana.',detail:'Circuito muy ligero o movilidad. Prioriza descansar.'},
+   Q('Afilador · 5×1′ a ritmo media','≈40′','173–186 (Z4)','~5:10','Afilar las piernas sin cansarlas.','Calent. 12′ + 5×1′ a ritmo de media con 1′ suave + 4 rectas + enfriar.'),
+   {type:'easy',tag:'Rodaje Z1',title:'Trote muy suave (o descanso)',time:'25′',hr:'≤145',pace:'muy suave',obj:'Soltar piernas. Si prefieres, descansa.',detail:''},
+   eS('30′'),
+   {...rest,obj:'Descanso total. Duerme y come bien. Prepara dorsal, ropa y desayuno.'},
+   {type:'easy',tag:'Activación',title:'Trote 20′ + 3 rectas',time:'20′',hr:'≤152',pace:'suave',obj:'Soltar piernas la víspera. Nada exigente.',detail:'20′ Z2 muy suave + 3 rectas cortas para despertar la zancada.'},
+   {type:'larga',race:true,tag:'🏁 Carrera',title:'MEDIA MARATÓN DE ALBACETE',time:'21,1 km',hr:'plan por tramos',pace:'ver estrategia',obj:'Salir < 175 los primeros 5 km. Negativo split. Disfrutar.',detail:'Km 1–5: ~5:25–5:30, < 175. · Km 6–15: ritmo meta 175–182. · Km 16–19: aprieta. · Km 20–21: vacíate (Z5). Éxito = cruzar pensando "podía ir más rápido".'}]},
+];
+const PHASE_COLOR={'Base':'var(--green)','Desarrollo':'var(--z3)','Específica':'var(--z4)','Taper':'var(--strength)'};
+
+/* ---------- render ---------- */
+function currentWeek(){const now=new Date();if(now<START)return 1;const diff=Math.floor((now-START)/(7*864e5))+1;return Math.min(12,Math.max(1,diff));}
+let active=currentWeek();
+
+function renderChips(){
+  document.getElementById('weekchips').innerHTML=weeks.map(w=>
+    `<div class="rp-wchip ${w.n===active?'on':''} ${w.n===currentWeek()?'now':''}" data-w="${w.n}">
+      <div class="wn">SEM</div><div class="wk">${w.n}</div><div class="wp" style="background:${PHASE_COLOR[w.phase]}"></div>
+    </div>`).join('');
+}
+function dayCard(d,date,i){
+  const race=d.race?'race':'';
+  const data=`<div class="rp-ddata">
+      <div><div class="k">Tiempo</div><div class="v">${d.time}</div></div>
+      <div><div class="k">Pulso</div><div class="v hr">${d.hr}</div></div>
+      <div><div class="k">Ritmo</div><div class="v">${d.pace}</div></div></div>`;
+  const more=d.detail?`<div class="rp-more"><button data-toggle>Ver detalle ↓</button><div class="rp-detail hidden">${d.detail}</div></div>`:'';
+  return `<div class="rp-day t-${d.type} ${race}">
+    <div class="rp-dwhen"><div class="dd">${DAYNAMES[i]}</div><div class="dt">${fmt(date)}</div></div>
+    <div class="rp-dmid"><span class="tag t-${d.type}">${d.tag}</span><h4>${d.title}</h4><div class="obj">${d.obj}</div>${more}</div>
+    ${data}
+  </div>`;
+}
+function renderWeek(){
+  const w=weeks[active-1], dates=weekDates(active);
+  document.getElementById('weekview').innerHTML=`
+    <div class="rp-whead">
+      <div class="l">
+        <span class="ph" style="background:${PHASE_COLOR[w.phase]}">Fase ${w.phase}</span>
+        <h3>Semana ${w.n}</h3>
+        <p>${w.focus}</p>
+      </div>
+      <div class="r">${fmt(dates[0])} – ${fmt(dates[6])}<b>${w.km}</b>volumen aprox.</div>
+    </div>
+    <div class="rp-days">${w.days.map((d,i)=>dayCard(d,dates[i],i)).join('')}</div>`;
+}
+
+/* countdown */
+function countdown(){const now=new Date();const days=Math.max(0,Math.ceil((RACE-now)/864e5));document.getElementById('cd').textContent=days;}
+
+/* events */
+document.addEventListener('click',e=>{
+  const chip=e.target.closest('.rp-wchip');
+  if(chip){active=+chip.dataset.w;renderChips();renderWeek();return;}
+  const tab=e.target.closest('.rp-tab');
+  if(tab){document.querySelectorAll('.rp-tab').forEach(t=>t.classList.toggle('on',t===tab));
+    document.getElementById('tab-plan').classList.toggle('hidden',tab.dataset.tab!=='plan');
+    document.getElementById('tab-guia').classList.toggle('hidden',tab.dataset.tab!=='guia');return;}
+  const tg=e.target.closest('[data-toggle]');
+  if(tg){const box=tg.parentElement.querySelector('.rp-detail');const open=!box.classList.contains('hidden');box.classList.toggle('hidden');tg.textContent=open?'Ver detalle ↓':'Ocultar ↑';}
+});
+
+renderChips();renderWeek();countdown();
+</script>
+</body>
+</html>
